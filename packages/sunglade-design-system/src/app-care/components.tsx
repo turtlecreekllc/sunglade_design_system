@@ -8,31 +8,16 @@ import {
   DSKicker,
   DSStack,
   DSText,
-} from '../design-system'
-import sungladeBlack from './assets/sunglade-black.svg'
-import sungladeColor from './assets/sunglade-color.svg'
+} from '../core'
+import { SungladeBrand, type SungladeBrandProps } from '../brand'
 
-export interface AppCareBrandProps {
-  compact?: boolean
-  monochrome?: boolean
-  productName?: string
-}
+export type AppCareBrandProps = Omit<SungladeBrandProps, 'productName'>
 
 export function AppCareBrand({
   compact = false,
   monochrome = false,
-  productName = 'App Care',
 }: AppCareBrandProps) {
-  return (
-    <div className={`app-brand ${compact ? 'app-brand-compact' : ''}`}>
-      <img
-        className="app-brand-logo"
-        src={monochrome ? sungladeBlack : sungladeColor}
-        alt="Sunglade"
-      />
-      <span className="app-brand-product">{productName}</span>
-    </div>
-  )
+  return <SungladeBrand compact={compact} monochrome={monochrome} productName="App Care" />
 }
 
 export interface AppChoiceRowProps {

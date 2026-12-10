@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import {
   AppActionMenu as ActionMenu,
-  AppCareBrand as BrandMark,
   AppChoiceRow as ChoiceRow,
   AppDataTable as DataTable,
   AppDecisionPattern as DecisionPattern,
@@ -27,7 +26,8 @@ import {
   DSStack,
   DSSwatch,
   DSText,
-} from './app-care-system'
+} from '@sunglade/design-system/app-care'
+import { WebsiteFooter, WebsiteHero } from '@sunglade/design-system/website'
 
 const colors = [
   ['Ink', '#1F2124', '--ds-color-ink'],
@@ -271,29 +271,19 @@ function Patterns() {
 export default function AppCareLibrary() {
   return (
     <DSPage>
-      <header className="app-hero">
-        <div className="app-hero-inner">
-          <nav className="app-topbar" aria-label="Component library sections">
-            <BrandMark />
-            <DSCluster>
-              <DSButton href="#foundations" variant="secondary">01 Foundations</DSButton>
-              <DSButton href="#components" variant="secondary">02 Components</DSButton>
-              <DSButton href="#patterns" variant="secondary">03 Patterns</DSButton>
-            </DSCluster>
-          </nav>
-          <div className="app-hero-copy">
-            <DSKicker>App care · Product design system</DSKicker>
-            <DSHeading level={1}>Your app, cared for with <em>clarity.</em></DSHeading>
-            <DSText lead>
-              A practical component library for turning technical findings into calm decisions, visible proof, and a clear next step.
-            </DSText>
-          </div>
-          <div className="app-hero-note">
-            <span>Built on</span>
-            <strong>Sunglade’s solar modern system</strong>
-          </div>
-        </div>
-      </header>
+      <WebsiteHero
+        productName="App Care"
+        navigation={[
+          { label: '01 Foundations', href: '#foundations' },
+          { label: '02 Components', href: '#components' },
+          { label: '03 Patterns', href: '#patterns' },
+        ]}
+        eyebrow="App care · Product design system"
+        heading={<>Your app, cared for with <em>clarity.</em></>}
+        body="A practical component library for turning technical findings into calm decisions, visible proof, and a clear next step."
+        noteLabel="Built on"
+        note="Sunglade’s solar modern system"
+      />
       <DSMain>
         <div className="app-library">
           <div id="foundations"><Foundations /></div>
@@ -303,11 +293,11 @@ export default function AppCareLibrary() {
           <div id="patterns"><Patterns /></div>
         </div>
       </DSMain>
-      <footer className="app-footer">
-        <BrandMark compact monochrome />
-        <p>Warm, capable, and clear.</p>
-        <p>App Care component library · 2026</p>
-      </footer>
+      <WebsiteFooter
+        productName="App Care"
+        message="Warm, capable, and clear."
+        meta="App Care component library · 2026"
+      />
     </DSPage>
   )
 }

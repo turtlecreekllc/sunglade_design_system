@@ -1,7 +1,7 @@
 # App Care system
 
-`app-care-system` is the reusable application layer built on the preserved
-Sunglade foundations in `src/design-system`.
+`app-care` is the reusable application layer built on the Sunglade foundations
+in the package `core` entry point.
 
 ## Public API
 
@@ -18,12 +18,12 @@ import {
   AppLoadingStates,
   AppValidationSummary,
   AppValidatedField,
-} from './app-care-system'
+} from '@sunglade/design-system/app-care'
 ```
 
-The barrel also re-exports the Sunglade foundation components and loads the
-system stylesheet. Product code should consume this entry point instead of
-copying component implementations or token values.
+The barrel also re-exports the Sunglade foundation components. Product code
+should consume this entry point and the package stylesheet instead of copying
+component implementations or token values.
 
 Every application component exports its props interface and accepts content
 overrides. The component-library page imports this same API, making it an

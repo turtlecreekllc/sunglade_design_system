@@ -1,0 +1,10 @@
+{
+  "description": "A web application for users to access its existing content and features through a live preview, with setup that supports reliable deployment.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -185,7 +185,7 @@
     gap: var(--app-space-3);
   }
 
-  .app-field-row > .ds-button { align-self: center; }
+  .app-field-row > .ds-button { align-self: center; justify-content: center; }
 
   .app-choice-group { display: grid; gap: var(--app-space-2); }
   .app-choice {

@@ -20,6 +20,12 @@
     "./app-care": "./src/app-care/index.ts",
     "./website": "./src/website/index.ts",
     "./tokens.css": "./src/core/tokens.css",
+    "./core/styles.css": "./src/core/components.css",
+    "./website/tokens.css": "./src/website/tokens.css",
+    "./website/fonts.css": "./src/website/fonts.css",
+    "./website/styles.css": "./src/website/styles.css",
+    "./website/builders.css": "./src/website/builders.css",
+    "./app-care/styles.css": "./src/app-care/styles.css",
     "./styles.css": "./src/styles.css",
     "./fonts.css": "./src/fonts.css"
   },

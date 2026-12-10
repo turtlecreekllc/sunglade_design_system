@@ -8,7 +8,7 @@ compositions.
 Install from a release tag (pin to a tag or an exact commit):
 
 ```sh
-npm install @sunglade/design-system@github:turtlecreekllc/sunglade_design_system#v1.1.0
+npm install @sunglade/design-system@github:turtlecreekllc/sunglade_design_system#v1.2.0
 ```
 
 The package ships TypeScript source. Next.js consumers add
@@ -30,19 +30,25 @@ cd demo && npm install && npm run dev
 ```tsx
 import { DSButton, DSCard } from '@sunglade/design-system/core'
 import { AppNavigation, AppDataTable } from '@sunglade/design-system/app-care'
-import { WebsiteHero, WebsiteFooter } from '@sunglade/design-system/website'
-import '@sunglade/design-system/fonts.css'
+import { WebsiteHeader, PageHero, WebsiteFooter } from '@sunglade/design-system/website'
 import '@sunglade/design-system/tokens.css'
-import '@sunglade/design-system/styles.css'
+import '@sunglade/design-system/core/styles.css'
+import '@sunglade/design-system/website/styles.css'
+import '@sunglade/design-system/website/fonts.css'
 ```
 
-`fonts.css` loads DM Sans and Fraunces from Google Fonts. Import it first: an `@import url()` must come before every other rule, so it lives outside `styles.css`. Skip it if the app already loads these fonts itself.
+`website/fonts.css` loads DM Sans and upright/italic Fraunces from Google Fonts.
+Skip it if the app already owns font loading.
 
 - `core` owns tokens and universal primitives.
 - `app-care` owns application navigation, tables, menus, validation, loading,
   dialogs, and product patterns.
-- `website` owns marketing navigation, hero, and footer compositions.
+- `website` owns responsive marketing navigation and footer compositions,
+  contextual heroes and visuals, content patterns, and Builders compositions.
 - The root entry point exposes the complete API.
 
 Consumers should depend on this package and must not copy component
 implementations or token values into an application.
+
+Website and App Care styles are isolated. Marketing consumers must not import
+`app-care/styles.css`; App Care consumers need not import website styles.

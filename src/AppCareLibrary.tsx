@@ -27,7 +27,24 @@ import {
   DSSwatch,
   DSText,
 } from '@sunglade/design-system/app-care'
-import { PageHero, WebsiteFooter, WebsiteHeader, WebsiteShell } from '@sunglade/design-system/website'
+import {
+  Action,
+  AuditLink,
+  BuildersHero,
+  BuildersLearningStages,
+  BuildersNotebook,
+  BuildersPrompt,
+  Closing,
+  ContextVisual,
+  FaqList,
+  PageHero,
+  ProblemCards,
+  Requirement,
+  WebsiteFooter,
+  WebsiteHeader,
+  WebsiteShell,
+  Wordmark,
+} from '@sunglade/design-system/website'
 
 const colors = [
   ['Ink', '#1F2124', '--ds-color-ink'],
@@ -268,30 +285,176 @@ function Patterns() {
   )
 }
 
+function WebsiteComponents() {
+  const marketingNavigation = [
+    { label: 'What we fix', href: '#website-problems' },
+    { label: 'How it works', href: '#website-context' },
+    { label: 'Pricing', href: '#website-actions' },
+    { label: 'FAQ', href: '#website-faq' },
+    { label: 'Builders', href: '#website-builders' },
+  ]
+  const secondaryNavigation = [
+    { label: 'App Care', href: '#patterns' },
+    { label: 'About', href: '#website' },
+    { label: 'Contact', href: '#website-actions' },
+  ]
+  const builderSteps = [
+    { label: 'The idea', text: 'Make booking a class easier.', icon: 'sparkle' as const },
+    { label: 'One requirement', text: 'People can tell if their place is confirmed.', icon: 'form' as const },
+    { label: 'One check', text: 'Book a class. Look for the confirmation.', icon: 'check' as const },
+  ]
+  return (
+    <DSSection label="Website components">
+      <DSStack>
+        <BoardHeading
+          number="04"
+          title="Website"
+          description="The current Sunglade marketing system in use: responsive navigation, audit actions, contextual page heroes, content patterns, and Builders compositions."
+        />
+        <div className="app-component-grid">
+          <Example label="Responsive site header" wide>
+            <div id="website-demo-main">
+              <WebsiteHeader
+                primary={marketingNavigation}
+                secondary={secondaryNavigation}
+                currentPath="#website-problems"
+                mainId="website-demo-main"
+                menuId="website-demo-mobile-navigation"
+              />
+            </div>
+          </Example>
+          <Example label="Brand and actions" wide>
+            <DSStack>
+              <DSCluster>
+                <Wordmark />
+                <Action href="#website-context">See how it works</Action>
+                <AuditLink />
+                <Action href="#website-builders" style="dark">Explore Builders</Action>
+              </DSCluster>
+              <Requirement>Code is in GitHub and permission can be granted.</Requirement>
+            </DSStack>
+          </Example>
+          <Example label="Contextual page hero" wide>
+            <PageHero
+              label="How it works"
+              title={<>A clear path from stuck to <em>working.</em></>}
+              intro="Start with a free audit, agree on the result and price, then approve what goes live."
+              actions={<><AuditLink /><Action href="#website-faq">Read common questions</Action></>}
+              art={<ContextVisual variant="process" />}
+            />
+          </Example>
+          <Example label="Context visuals" wide>
+            <div id="website-context" className="app-state-grid">
+              <ContextVisual variant="pricing" />
+              <ContextVisual variant="care" />
+              <ContextVisual variant="requirements" />
+              <ContextVisual variant="audit" />
+            </div>
+          </Example>
+          <Example label="Problem cards" wide>
+            <div id="website-problems">
+              <ProblemCards
+                items={[
+                  { slug: 'sign-in', name: 'Sign-in', title: 'People cannot get back into the app.', icon: 'lock', tone: 'lavender' },
+                  { slug: 'payments', name: 'Payments', title: 'A purchase stops before confirmation.', icon: 'card', tone: 'gold' },
+                  { slug: 'saving', name: 'Saving', title: 'Work disappears or returns out of date.', icon: 'data', tone: 'neutral' },
+                  { slug: 'mobile', name: 'Mobile', title: 'Important actions break on smaller screens.', icon: 'phone', tone: 'lavender' },
+                ]}
+              />
+            </div>
+          </Example>
+          <Example label="FAQ" wide>
+            <div id="website-faq">
+              <FaqList
+                items={[
+                  { title: 'What’s included in the free audit?', text: 'A clear look at what may be wrong and the best place to start.' },
+                  { title: 'When do I pay?', text: 'Only after the result, price, and proof are clear.' },
+                  { title: 'Do I approve changes?', text: 'Yes. You choose what goes live after reviewing the working copy.' },
+                ]}
+              />
+            </div>
+          </Example>
+          <Example label="Builders hero" wide>
+            <div id="website-builders">
+              <BuildersHero
+                tag="Founding pilot in the works"
+                title={<>Make your idea real, <em>one useful step</em> at a time.</>}
+                promise="Bring an idea. Learn how to build it. Make progress each week."
+                body="Work on your own project, make a small plan, test what you build, and use feedback to choose what comes next."
+                actionHref="#website-builders"
+                status="Share your idea and we’ll send the dates and details when they’re ready."
+                visual={<BuildersNotebook steps={builderSteps} />}
+              />
+            </div>
+          </Example>
+          <Example label="Builders learning stages" wide>
+            <BuildersLearningStages
+              stages={[
+                { title: 'Find the need', detail: 'Start with a real person and a real problem.', work: 'A useful problem statement' },
+                { title: 'Write the result', detail: 'Describe what should happen in plain language.', work: 'One clear requirement' },
+                { title: 'Build one step', detail: 'Make the smallest useful version you can test.', work: 'A working increment' },
+                { title: 'Learn from it', detail: 'Use what happened to choose the next step.', work: 'Evidence and a decision' },
+              ]}
+            />
+          </Example>
+          <Example label="Builders prompt">
+            <BuildersPrompt eyebrow="Try this on your idea" title="Ask what happened last time.">
+              Choose one person you want to help. Where did they get stuck, and what should happen instead?
+            </BuildersPrompt>
+          </Example>
+          <Example label="Closing call to action">
+            <Closing
+              title={<>Let’s take the <em>next step.</em></>}
+              body="Tell us what’s stuck. We’ll help you see what to do next."
+            />
+          </Example>
+          <Example label="Responsive site footer" wide>
+            <WebsiteFooter
+              primary={marketingNavigation}
+              secondary={secondaryNavigation}
+              message="From AI-built app to a product people can use."
+            />
+          </Example>
+        </div>
+      </DSStack>
+    </DSSection>
+  )
+}
+
 export default function AppCareLibrary() {
   const libraryNavigation = [
     { label: '01 Foundations', href: '#foundations' },
     { label: '02 Components', href: '#components' },
     { label: '03 Patterns', href: '#patterns' },
+    { label: '04 Website', href: '#website' },
   ]
   return (
     <WebsiteShell>
       <DSPage>
-        <WebsiteHeader primary={libraryNavigation} productName="App Care" />
+        <WebsiteHeader
+          primary={libraryNavigation}
+          productName="App Care"
+          mainId="library-main"
+          menuId="library-mobile-navigation"
+        />
         <PageHero
           label="App care · Product design system"
           title={<>Your app, cared for with <em>clarity.</em></>}
           intro="A practical component library for turning technical findings into calm decisions, visible proof, and a clear next step."
         />
-        <DSMain>
-          <div className="app-library">
-            <div id="foundations"><Foundations /></div>
-            <DSRule />
-            <div id="components"><Components /></div>
-            <DSRule />
-            <div id="patterns"><Patterns /></div>
-          </div>
-        </DSMain>
+        <div id="library-main">
+          <DSMain>
+            <div className="app-library">
+              <div id="foundations"><Foundations /></div>
+              <DSRule />
+              <div id="components"><Components /></div>
+              <DSRule />
+              <div id="patterns"><Patterns /></div>
+              <DSRule />
+              <div id="website"><WebsiteComponents /></div>
+            </div>
+          </DSMain>
+        </div>
         <WebsiteFooter
           primary={libraryNavigation}
           productName="App Care"

@@ -342,6 +342,8 @@ export interface WebsiteHeaderProps {
   currentPath?: string
   auditHref?: string
   productName?: string
+  mainId?: string
+  menuId?: string
 }
 
 export function WebsiteHeader({
@@ -350,6 +352,8 @@ export function WebsiteHeader({
   currentPath = '',
   auditHref = '/request-audit',
   productName,
+  mainId = 'main',
+  menuId = 'website-mobile-navigation',
 }: WebsiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menu = useRef<HTMLButtonElement>(null)
@@ -363,7 +367,7 @@ export function WebsiteHeader({
         menu.current?.focus()
       }
     }}>
-      <a className="website-skip-link" href="#main">Skip to content</a>
+      <a className="website-skip-link" href={`#${mainId}`}>Skip to content</a>
       <div className="website-wrap website-header-bar">
         <Wordmark productName={productName} />
         <nav className="website-desktop-nav" aria-label="Main navigation">{links(primary)}</nav>
@@ -374,14 +378,14 @@ export function WebsiteHeader({
           type="button"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
-          aria-controls="website-mobile-navigation"
+          aria-controls={menuId}
           onClick={() => setMenuOpen((value) => !value)}
         >
           <Icon name={menuOpen ? 'close' : 'menu'} />
         </button>
       </div>
       <nav
-        id="website-mobile-navigation"
+        id={menuId}
         hidden={!menuOpen}
         className="website-wrap website-mobile-nav"
         aria-label="Mobile navigation"

@@ -92,45 +92,35 @@
   .app-hero-note strong { color: var(--ds-color-ink); }
 
   .app-brand {
-    display: grid;
-    grid-template-columns: auto auto;
-    grid-template-areas: 'sun name' 'sun byline';
+    display: flex;
     align-items: center;
-    column-gap: var(--app-space-3);
+    gap: var(--app-space-4);
     width: fit-content;
     color: var(--ds-color-ink);
   }
 
-  .app-brand-sun {
-    grid-area: sun;
-    width: var(--app-space-10);
-    aspect-ratio: 1;
-    border: var(--app-border-width) solid var(--ds-color-brand);
-    border-radius: 50%;
-    background: var(--ds-color-brand-soft);
-    box-shadow: inset 0 0 0 var(--app-space-2) var(--ds-color-paper);
+  .app-brand-logo {
+    display: block;
+    width: 9.5rem;
+    height: auto;
   }
 
-  .app-brand-name {
-    grid-area: name;
-    font-family: var(--ds-font-display);
-    font-size: 1.45rem;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-
-  .app-brand-byline {
-    grid-area: byline;
-    color: var(--ds-color-muted);
-    font-size: 0.6875rem;
+  .app-brand-product {
+    padding-left: var(--app-space-4);
+    border-left: var(--app-border-width) solid var(--ds-color-border);
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
-  .app-brand-compact .app-brand-sun { width: var(--app-space-8); }
-  .app-brand-compact .app-brand-name { font-size: 1.15rem; }
+  .app-brand-compact { gap: var(--app-space-3); }
+  .app-brand-compact .app-brand-logo { width: 7.5rem; }
+  .app-brand-compact .app-brand-product {
+    padding-left: var(--app-space-3);
+    font-size: 0.6875rem;
+  }
 
   .app-library { display: grid; gap: var(--app-space-20); }
   .app-board-heading { max-width: var(--app-content-copy); margin-bottom: var(--app-space-8); }

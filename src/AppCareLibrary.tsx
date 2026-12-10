@@ -27,12 +27,21 @@ const colors = [
   ['Soft lavender', '#EEE8F4', '--ds-color-accent-soft'],
 ] as const
 
-function BrandMark({ compact = false }: { compact?: boolean }) {
+function BrandMark({
+  compact = false,
+  monochrome = false,
+}: {
+  compact?: boolean
+  monochrome?: boolean
+}) {
   return (
-    <div className={`app-brand ${compact ? 'app-brand-compact' : ''}`} aria-label="App Care by Sunglade">
-      <span className="app-brand-sun" aria-hidden="true" />
-      <span className="app-brand-name">App Care</span>
-      <span className="app-brand-byline">by Sunglade</span>
+    <div className={`app-brand ${compact ? 'app-brand-compact' : ''}`}>
+      <img
+        className="app-brand-logo"
+        src={monochrome ? '/brand/sunglade-black.svg' : '/brand/sunglade-color.svg'}
+        alt="Sunglade"
+      />
+      <span className="app-brand-product">App Care</span>
     </div>
   )
 }
@@ -394,7 +403,7 @@ export default function AppCareLibrary() {
         </div>
       </DSMain>
       <footer className="app-footer">
-        <BrandMark compact />
+        <BrandMark compact monochrome />
         <p>Warm, capable, and clear.</p>
         <p>App Care component library · 2026</p>
       </footer>

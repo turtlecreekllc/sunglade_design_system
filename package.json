@@ -1,6 +1,6 @@
 {
   "name": "@sunglade/design-system",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Sunglade foundations, App Care product primitives, and website compositions.",
   "type": "module",
   "repository": {

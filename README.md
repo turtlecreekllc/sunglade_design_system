@@ -8,7 +8,7 @@ compositions.
 Install from a release tag (pin to a tag or an exact commit):
 
 ```sh
-npm install @sunglade/design-system@github:turtlecreekllc/sunglade_design_system#v1.2.0
+npm install @sunglade/design-system@github:turtlecreekllc/sunglade_design_system#v1.2.1
 ```
 
 The package ships TypeScript source. Next.js consumers add

@@ -114,6 +114,162 @@ function StatusRow({
   )
 }
 
+function ApplicationNavigation() {
+  return (
+    <div className="app-navigation-shell">
+      <nav className="app-sidebar" aria-label="Application">
+        <div className="app-sidebar-brand"><BrandMark compact /></div>
+        <p className="app-nav-label">Workspace</p>
+        <a className="is-active" href="#components" aria-current="page">
+          <span>Overview</span><DSBadge tone="brand">4</DSBadge>
+        </a>
+        <a href="#patterns"><span>Checks</span><span className="app-nav-count">12</span></a>
+        <a href="#patterns"><span>Fixes</span><span className="app-nav-count">3</span></a>
+        <a href="#patterns"><span>Activity</span></a>
+        <p className="app-nav-label">Manage</p>
+        <a href="#patterns"><span>Team</span></a>
+        <a href="#patterns"><span>Settings</span></a>
+        <div className="app-sidebar-account">
+          <span className="app-avatar" aria-hidden="true">AR</span>
+          <span><strong>Alex Rivera</strong><small>Owner</small></span>
+        </div>
+      </nav>
+      <div className="app-navigation-content">
+        <div className="app-page-toolbar">
+          <div>
+            <p className="app-microcopy">Dashboard</p>
+            <strong>Good morning, Alex</strong>
+          </div>
+          <DSButton href="#components">Run a check</DSButton>
+        </div>
+        <div className="app-tab-list" role="tablist" aria-label="Overview sections">
+          <button className="is-active" type="button" role="tab" aria-selected="true">Summary</button>
+          <button type="button" role="tab" aria-selected="false">Open findings</button>
+          <button type="button" role="tab" aria-selected="false">History</button>
+        </div>
+        <div className="app-navigation-placeholder">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function DataTable() {
+  return (
+    <div className="app-table-frame">
+      <div className="app-table-toolbar">
+        <div>
+          <strong>App checks</strong>
+          <span>4 results</span>
+        </div>
+        <button className="app-filter-button" type="button">All statuses</button>
+      </div>
+      <div className="app-table-scroll">
+        <table className="app-data-table">
+          <thead>
+            <tr>
+              <th scope="col">Application</th>
+              <th scope="col">Status</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Last checked</th>
+              <th scope="col"><span className="app-visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><strong>Customer portal</strong><small>portal.acme.co</small></th>
+              <td><DSBadge tone="brand">Ready to review</DSBadge></td>
+              <td>Alex Rivera</td>
+              <td>2 minutes ago</td>
+              <td><button className="app-row-action" type="button" aria-label="Open actions for Customer portal">More</button></td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Docs site</strong><small>docs.acme.co</small></th>
+              <td><DSBadge tone="accent">Checking</DSBadge></td>
+              <td>Mina Park</td>
+              <td>Today, 09:42</td>
+              <td><button className="app-row-action" type="button" aria-label="Open actions for Docs site">More</button></td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Marketing site</strong><small>acme.co</small></th>
+              <td><DSBadge>Healthy</DSBadge></td>
+              <td>Jordan Lee</td>
+              <td>Yesterday</td>
+              <td><button className="app-row-action" type="button" aria-label="Open actions for Marketing site">More</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div className="app-table-footer"><span>Showing 1–3 of 4</span><button type="button">Next</button></div>
+    </div>
+  )
+}
+
+function ActionMenu() {
+  return (
+    <div className="app-menu-stage">
+      <button className="app-menu-trigger" type="button" aria-haspopup="menu" aria-expanded="true">
+        Manage check <span aria-hidden="true">⌄</span>
+      </button>
+      <div className="app-menu" role="menu" aria-label="Manage check">
+        <p>Actions</p>
+        <button type="button" role="menuitem"><strong>Open details</strong><span>Review findings and proof</span></button>
+        <button type="button" role="menuitem"><strong>Run again</strong><span>Start a fresh read-only check</span></button>
+        <button type="button" role="menuitem"><strong>Share report</strong><span>Copy a private review link</span></button>
+        <div className="app-menu-rule" />
+        <button className="is-danger" type="button" role="menuitem"><strong>Archive check</strong></button>
+      </div>
+    </div>
+  )
+}
+
+function LoadingStates() {
+  return (
+    <div className="app-loading-grid">
+      <div className="app-loading-state" role="status">
+        <span className="app-spinner" aria-hidden="true" />
+        <span><strong>Checking your app</strong><small>This usually takes under a minute.</small></span>
+      </div>
+      <div className="app-skeleton-card" aria-label="Loading summary">
+        <span className="app-skeleton app-skeleton-kicker" />
+        <span className="app-skeleton app-skeleton-title" />
+        <span className="app-skeleton" />
+        <span className="app-skeleton app-skeleton-short" />
+      </div>
+      <button className="app-loading-button" type="button" disabled>
+        <span className="app-spinner app-spinner-small" aria-hidden="true" /> Saving changes
+      </button>
+    </div>
+  )
+}
+
+function ValidationPatterns() {
+  return (
+    <div className="app-validation-layout">
+      <div className="app-error-summary" role="alert">
+        <strong>Check 2 fields before continuing</strong>
+        <a href="#app-url">Enter a complete application URL</a>
+        <a href="#team-email">Use a work email address</a>
+      </div>
+      <div className="app-validation-fields">
+        <label className="app-validated-field is-error" htmlFor="app-url">
+          Application URL
+          <input id="app-url" type="url" defaultValue="acme" aria-invalid="true" aria-describedby="app-url-error" />
+          <span id="app-url-error">Enter the full address, including https://</span>
+        </label>
+        <label className="app-validated-field is-success" htmlFor="team-email">
+          Work email
+          <input id="team-email" type="email" defaultValue="alex@acme.co" aria-describedby="team-email-success" />
+          <span id="team-email-success">Email looks good</span>
+        </label>
+      </div>
+    </div>
+  )
+}
+
 function Foundations() {
   return (
     <DSSection label="Foundations">
@@ -166,6 +322,12 @@ function Components() {
           description="The controls App Care uses to turn technical findings into clear, reviewable choices. Every component inherits Sunglade’s semantic tokens and visual rhythm."
         />
         <div className="app-component-grid">
+          <Example label="Application navigation" wide>
+            <ApplicationNavigation />
+          </Example>
+          <Example label="Data table" wide>
+            <DataTable />
+          </Example>
           <Example label="Button">
             <DSCluster>
               <DSButton href="#patterns">Start free check</DSButton>
@@ -217,6 +379,15 @@ function Components() {
               <div className="app-callout-danger">We couldn’t open that link. Check it and try again.</div>
             </DSStack>
           </Example>
+          <Example label="Action menu">
+            <ActionMenu />
+          </Example>
+          <Example label="Loading states">
+            <LoadingStates />
+          </Example>
+          <Example label="Validation patterns" wide>
+            <ValidationPatterns />
+          </Example>
           <Example label="Cards" wide>
             <DSGrid>
               <DSCard>
@@ -252,11 +423,17 @@ function Components() {
           </Example>
           <Example label="Dialog" wide>
             <div className="app-dialog-stage">
-              <div className="app-dialog">
+              <div
+                className="app-dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="dialog-title"
+                aria-describedby="dialog-description"
+              >
                 <DSStack>
                   <DSKicker>Before we continue</DSKicker>
-                  <DSHeading level={3}>Before we open GitHub</DSHeading>
-                  <DSText>GitHub will ask which app to share. We can only read it; we never change your code without asking.</DSText>
+                  <div id="dialog-title"><DSHeading level={3}>Before we open GitHub</DSHeading></div>
+                  <div id="dialog-description"><DSText>GitHub will ask which app to share. We can only read it; we never change your code without asking.</DSText></div>
                   <DSCluster>
                     <DSButton href="#components" variant="secondary">Cancel</DSButton>
                     <DSButton href="#patterns">Continue to GitHub</DSButton>

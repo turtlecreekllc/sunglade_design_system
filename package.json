@@ -1,26 +1,35 @@
 {
-  "name": "app-care-component-library",
-  "private": true,
-  "version": "1.0.0",
+  "name": "@sunglade/design-system",
+  "version": "1.2.0",
+  "description": "Sunglade foundations, App Care product primitives, and website compositions.",
   "type": "module",
-  "workspaces": [
-    "packages/*"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/turtlecreekllc/sunglade_design_system.git"
+  },
+  "files": [
+    "src",
+    "README.md"
   ],
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core/index.ts",
+    "./app-care": "./src/app-care/index.ts",
+    "./website": "./src/website/index.ts",
+    "./tokens.css": "./src/core/tokens.css",
+    "./core/styles.css": "./src/core/components.css",
+    "./website/tokens.css": "./src/website/tokens.css",
+    "./website/fonts.css": "./src/website/fonts.css",
+    "./website/styles.css": "./src/website/styles.css",
+    "./website/builders.css": "./src/website/builders.css",
+    "./app-care/styles.css": "./src/app-care/styles.css",
+    "./styles.css": "./src/styles.css",
+    "./fonts.css": "./src/fonts.css"
   },
-  "dependencies": {
-    "@sunglade/design-system": "1.1.0",
-    "@vitejs/plugin-react": "^4.4.1",
-    "vite": "^6.3.5",
-    "typescript": "~5.8.3",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
-  },
-  "devDependencies": {
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2"
+  "peerDependencies": {
+    "react": "^19.1.0"
   }
 }

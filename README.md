@@ -3,6 +3,28 @@
 One source for Sunglade foundations, App Care product primitives, and website
 compositions.
 
+## Install
+
+Install from a release tag (pin to a tag or an exact commit):
+
+```sh
+npm install @sunglade/design-system@github:turtlecreekllc/sunglade_design_system#v1.1.0
+```
+
+The package ships TypeScript source. Next.js consumers add
+`transpilePackages: ['@sunglade/design-system']` to `next.config`.
+
+To release: bump `version` in `package.json`, merge to `main`, then tag
+`vX.Y.Z` on that commit and push the tag.
+
+## Demo
+
+`demo/` is the component showcase. It links the package from the repo root:
+
+```sh
+cd demo && npm install && npm run dev
+```
+
 ## Entry points
 
 ```tsx
@@ -19,5 +41,5 @@ import '@sunglade/design-system/styles.css'
 - `website` owns marketing navigation, hero, and footer compositions.
 - The root entry point exposes the complete API.
 
-Consumers should depend on this workspace package and must not copy component
+Consumers should depend on this package and must not copy component
 implementations or token values into an application.

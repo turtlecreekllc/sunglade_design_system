@@ -17,7 +17,7 @@
 - Keep product workflows in `app-care` and marketing compositions in `website`.
 - Add or change the package API before migrating consuming screens.
 - Make the component-library page render public exports rather than parallel examples.
-- Version API changes in `packages/sunglade-design-system/package.json`.
+- Version API changes in `package.json` and tag the release `vX.Y.Z`.
 
 ## Agent instruction
 

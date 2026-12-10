@@ -27,6 +27,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .app-spinner,
+    .app-skeleton { animation: none; }
   }
 }
 
@@ -183,6 +185,8 @@
     gap: var(--app-space-3);
   }
 
+  .app-field-row > .ds-button { align-self: center; justify-content: center; }
+
   .app-choice-group { display: grid; gap: var(--app-space-2); }
   .app-choice {
     display: grid;
@@ -285,7 +289,7 @@
     text-transform: uppercase;
   }
 
-  .app-sidebar > a {
+  .app-nav-group > a {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -298,8 +302,8 @@
     text-decoration: none;
   }
 
-  .app-sidebar > a:hover { background: var(--ds-color-surface); color: var(--ds-color-ink); }
-  .app-sidebar > a.is-active { background: var(--ds-color-brand-soft); color: var(--ds-color-ink); }
+  .app-nav-group > a:hover { background: var(--ds-color-surface); color: var(--ds-color-ink); }
+  .app-nav-group > a.is-active { background: var(--ds-color-brand-soft); color: var(--ds-color-ink); }
   .app-nav-count { font-size: 0.75rem; }
   .app-sidebar-account {
     display: flex;

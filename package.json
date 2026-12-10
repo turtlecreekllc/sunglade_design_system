@@ -20,7 +20,8 @@
     "./app-care": "./src/app-care/index.ts",
     "./website": "./src/website/index.ts",
     "./tokens.css": "./src/core/tokens.css",
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./fonts.css": "./src/fonts.css"
   },
   "peerDependencies": {
     "react": "^19.1.0"

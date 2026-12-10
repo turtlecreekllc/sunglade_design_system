@@ -31,9 +31,12 @@ cd demo && npm install && npm run dev
 import { DSButton, DSCard } from '@sunglade/design-system/core'
 import { AppNavigation, AppDataTable } from '@sunglade/design-system/app-care'
 import { WebsiteHero, WebsiteFooter } from '@sunglade/design-system/website'
+import '@sunglade/design-system/fonts.css'
 import '@sunglade/design-system/tokens.css'
 import '@sunglade/design-system/styles.css'
 ```
+
+`fonts.css` loads DM Sans and Fraunces from Google Fonts. Import it first: an `@import url()` must come before every other rule, so it lives outside `styles.css`. Skip it if the app already loads these fonts itself.
 
 - `core` owns tokens and universal primitives.
 - `app-care` owns application navigation, tables, menus, validation, loading,

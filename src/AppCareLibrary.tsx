@@ -331,7 +331,7 @@ function WebsiteComponents() {
                 <AuditLink />
                 <Action href="#website-builders" style="dark">Explore Builders</Action>
               </DSCluster>
-              <Requirement>Code is in GitHub and permission can be granted.</Requirement>
+              <Requirement iconAlignment="center">Code is in GitHub and permission can be granted.</Requirement>
             </DSStack>
           </Example>
           <Example label="Contextual page hero" wide>

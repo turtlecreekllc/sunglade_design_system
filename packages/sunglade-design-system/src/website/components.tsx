@@ -102,6 +102,7 @@ export interface RequirementProps {
   questionHref?: string
   questionLabel?: string
   centered?: boolean
+  iconAlignment?: 'start' | 'center'
 }
 
 export function Requirement({
@@ -109,9 +110,10 @@ export function Requirement({
   questionHref = '/contact?topic=github',
   questionLabel = 'Not sure? Ask us.',
   centered = false,
+  iconAlignment = 'start',
 }: RequirementProps) {
   return (
-    <div className={`website-requirement ${centered ? 'website-requirement-centered' : ''}`}>
+    <div className={`website-requirement ${centered ? 'website-requirement-centered' : ''} ${iconAlignment === 'center' ? 'website-requirement-icon-center' : ''}`}>
       <Icon name="lock" size={18} />
       <p>{children} <a href={questionHref}>{questionLabel}</a></p>
     </div>

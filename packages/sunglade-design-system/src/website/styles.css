@@ -133,6 +133,8 @@
   .website-requirement svg { margin-top: var(--website-space-1); color: var(--website-color-focus); }
   .website-requirement a { display: inline-flex; min-height: 2.75rem; align-items: center; color: var(--website-color-link); font-weight: 700; text-underline-offset: 0.25rem; }
   .website-requirement-centered { align-items: center; justify-content: center; text-align: center; }
+  .website-requirement-icon-center { align-items: center; }
+  .website-requirement-icon-center svg { margin-top: 0; }
 
   .website-context-visual {
     position: relative;

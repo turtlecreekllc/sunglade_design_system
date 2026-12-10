@@ -27,7 +27,7 @@ import {
   DSSwatch,
   DSText,
 } from '@sunglade/design-system/app-care'
-import { WebsiteFooter, WebsiteHero } from '@sunglade/design-system/website'
+import { PageHero, WebsiteFooter, WebsiteHeader, WebsiteShell } from '@sunglade/design-system/website'
 
 const colors = [
   ['Ink', '#1F2124', '--ds-color-ink'],
@@ -269,35 +269,35 @@ function Patterns() {
 }
 
 export default function AppCareLibrary() {
+  const libraryNavigation = [
+    { label: '01 Foundations', href: '#foundations' },
+    { label: '02 Components', href: '#components' },
+    { label: '03 Patterns', href: '#patterns' },
+  ]
   return (
-    <DSPage>
-      <WebsiteHero
-        productName="App Care"
-        navigation={[
-          { label: '01 Foundations', href: '#foundations' },
-          { label: '02 Components', href: '#components' },
-          { label: '03 Patterns', href: '#patterns' },
-        ]}
-        eyebrow="App care · Product design system"
-        heading={<>Your app, cared for with <em>clarity.</em></>}
-        body="A practical component library for turning technical findings into calm decisions, visible proof, and a clear next step."
-        noteLabel="Built on"
-        note="Sunglade’s solar modern system"
-      />
-      <DSMain>
-        <div className="app-library">
-          <div id="foundations"><Foundations /></div>
-          <DSRule />
-          <div id="components"><Components /></div>
-          <DSRule />
-          <div id="patterns"><Patterns /></div>
-        </div>
-      </DSMain>
-      <WebsiteFooter
-        productName="App Care"
-        message="Warm, capable, and clear."
-        meta="App Care component library · 2026"
-      />
-    </DSPage>
+    <WebsiteShell>
+      <DSPage>
+        <WebsiteHeader primary={libraryNavigation} productName="App Care" />
+        <PageHero
+          label="App care · Product design system"
+          title={<>Your app, cared for with <em>clarity.</em></>}
+          intro="A practical component library for turning technical findings into calm decisions, visible proof, and a clear next step."
+        />
+        <DSMain>
+          <div className="app-library">
+            <div id="foundations"><Foundations /></div>
+            <DSRule />
+            <div id="components"><Components /></div>
+            <DSRule />
+            <div id="patterns"><Patterns /></div>
+          </div>
+        </DSMain>
+        <WebsiteFooter
+          primary={libraryNavigation}
+          productName="App Care"
+          message="Warm, capable, and clear."
+        />
+      </DSPage>
+    </WebsiteShell>
   )
 }

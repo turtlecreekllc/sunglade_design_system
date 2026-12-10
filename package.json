@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@sunglade/design-system": "1.0.0",
+    "@sunglade/design-system": "1.1.0",
     "@vitejs/plugin-react": "^4.4.1",
     "vite": "^6.3.5",
     "typescript": "~5.8.3",

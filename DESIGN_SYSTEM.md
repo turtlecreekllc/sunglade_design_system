@@ -23,6 +23,12 @@
   App Care's `app-*` classes.
 - Add or change the package API before migrating consuming screens.
 - Make the component-library page render public exports rather than parallel examples.
+- Put stateful controls behind explicit client boundaries; retain server-safe
+  typography and layout exports. A consumer's `transpilePackages` setting does
+  not establish a React client boundary.
+- Use native action and field semantics. Controlled selection and dialog APIs
+  must require the handlers needed to operate them; examples must supply them.
+- Keep progress tied to supplied values. Omit a percentage when progress is unknown.
 - Version API changes in `package.json` and tag the release `vX.Y.Z`.
 
 ## Agent instruction

@@ -1,4 +1,5 @@
-import { createElement, type CSSProperties, type HTMLInputTypeAttribute, type ReactNode } from 'react'
+import { createElement, type ComponentPropsWithRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react'
+export * from './controls'
 
 export function DSPage({ children }: { children: ReactNode }) {
   return <div className="ds-page">{children}</div>
@@ -21,8 +22,13 @@ export function DSCluster({ children, gap = '0.75rem' }: { children: ReactNode; 
 export function DSGrid({ children }: { children: ReactNode }) {
   return <div className="ds-grid">{children}</div>
 }
-export function DSHeading({ level, visualLevel = level, children }: { level: 1 | 2 | 3; visualLevel?: 1 | 2 | 3; children: ReactNode }) {
-  return createElement(`h${level}`, { className: `ds-heading ds-heading-${visualLevel}` }, children)
+export interface DSHeadingProps extends ComponentPropsWithRef<'h1'> {
+  level: 1 | 2 | 3
+  visualLevel?: 1 | 2 | 3
+  size?: 'display' | 'task'
+}
+export function DSHeading({ level, visualLevel = level, size = 'display', children, className = '', ...props }: DSHeadingProps) {
+  return createElement(`h${level}`, { ...props, className: `ds-heading ds-heading-${visualLevel} ${size === 'task' ? 'ds-heading-task' : ''} ${className}` }, children)
 }
 export function DSText({ children, lead = false }: { children: ReactNode; lead?: boolean }) {
   return <p className={`ds-text ${lead ? 'ds-text-lead' : ''}`}>{children}</p>
@@ -30,21 +36,19 @@ export function DSText({ children, lead = false }: { children: ReactNode; lead?:
 export function DSKicker({ children }: { children: ReactNode }) {
   return <p className="ds-kicker">{children}</p>
 }
-export function DSButton({ href, children, variant = 'primary' }: { href: string; children: ReactNode; variant?: 'primary' | 'secondary' | 'dark' }) {
-  return <a className={`ds-button ds-button-${variant}`} href={href}>{children}</a>
-}
 export function DSBadge({ children, tone = 'neutral' }: { children: ReactNode; tone?: 'neutral' | 'brand' | 'accent' }) {
   return <span className={`ds-badge ds-badge-${tone}`}>{children}</span>
 }
 export function DSCard({ children, tone = 'neutral' }: { children: ReactNode; tone?: 'neutral' | 'brand' | 'accent' }) {
   return <article className={`ds-card ds-card-${tone}`}>{children}</article>
 }
-export function DSNotice({ children }: { children: ReactNode }) {
-  return <div className="ds-notice"><span className="ds-notice-mark" aria-hidden="true">i</span><div>{children}</div></div>
+export interface DSNoticeProps extends HTMLAttributes<HTMLDivElement> { tone?: 'info' | 'danger' | 'success' }
+export function DSNotice({ children, tone = 'info', className = '', ...props }: DSNoticeProps) {
+  return <div {...props} className={`ds-notice ds-notice-${tone} ${className}`}><span className="ds-notice-mark" aria-hidden="true">{tone === 'danger' ? '!' : tone === 'success' ? '✓' : 'i'}</span><div>{children}</div></div>
 }
-export function DSField({ label, hint, placeholder, type = 'text' }: { label: string; hint?: string; placeholder?: string; type?: HTMLInputTypeAttribute }) {
-  const id = `ds-${label.toLowerCase().replace(/\W+/g, '-')}`
-  return <label className="ds-field" htmlFor={id}>{label}<input className="ds-field-control" id={id} type={type} placeholder={placeholder}/>{hint && <span className="ds-field-hint">{hint}</span>}</label>
+export type DSDisclosureProps = Omit<ComponentPropsWithRef<'details'>, 'children'> & { summary: ReactNode; children: ReactNode }
+export function DSDisclosure({ summary, children, className = '', ...props }: DSDisclosureProps) {
+  return <details {...props} className={`ds-disclosure ${className}`}><summary>{summary}</summary><div className="ds-disclosure-content">{children}</div></details>
 }
 export function DSSwatch({ name, value, variable }: { name: string; value: string; variable: string }) {
   return <div className="ds-swatch"><div className="ds-swatch-color" style={{ '--ds-swatch-color': value } as CSSProperties}/><div className="ds-swatch-copy"><strong>{name}</strong><code>{variable} · {value}</code></div></div>

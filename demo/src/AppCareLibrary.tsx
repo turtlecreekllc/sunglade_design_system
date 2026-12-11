@@ -1,19 +1,23 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import {
   AppActionMenu as ActionMenu,
   AppChoiceRow as ChoiceRow,
   AppDataTable as DataTable,
   AppDecisionPattern as DecisionPattern,
   AppDialog,
+  AppJourneySteps,
   AppLoadingStates as LoadingStates,
   AppNavigation as ApplicationNavigation,
   AppProductBar as AppBar,
   AppProgress,
   AppValidationPatterns as ValidationPatterns,
+} from '@sunglade/design-system/app-care'
+import {
   DSBadge,
   DSButton,
   DSCard,
   DSCluster,
+  DSDisclosure,
   DSField,
   DSGrid,
   DSHeading,
@@ -23,10 +27,12 @@ import {
   DSPage,
   DSRule,
   DSSection,
+  DSSelect,
   DSStack,
   DSSwatch,
   DSText,
-} from '@sunglade/design-system/app-care'
+  DSTextarea,
+} from '@sunglade/design-system/core'
 import {
   Action,
   AuditLink,
@@ -125,6 +131,169 @@ function Foundations() {
   )
 }
 
+function ButtonExample() {
+  const [running, setRunning] = useState(false)
+  const [finished, setFinished] = useState(false)
+  const timer = useRef<number | null>(null)
+  useEffect(() => () => {
+    if (timer.current !== null) window.clearTimeout(timer.current)
+  }, [])
+
+  function runSample() {
+    if (timer.current !== null) return
+    setRunning(true)
+    setFinished(false)
+    timer.current = window.setTimeout(() => {
+      timer.current = null
+      setRunning(false)
+      setFinished(true)
+    }, 700)
+  }
+
+  return (
+    <DSStack>
+      <DSCluster>
+        <DSButton onClick={runSample} loading={running} loadingLabel="Running sample…">Run sample action</DSButton>
+        <DSButton variant="secondary" disabled>Unavailable sample action</DSButton>
+        <DSButton href="#patterns" variant="quiet">View pattern references</DSButton>
+      </DSCluster>
+      <DSText>The first control is a native button. The last is a link. The unavailable action is deliberately disabled in this example.</DSText>
+      {finished && <DSNotice tone="success" role="status">Sample action finished. No data was sent.</DSNotice>}
+    </DSStack>
+  )
+}
+
+function FormExample() {
+  const [link, setLink] = useState('')
+  const [result, setResult] = useState('A new customer gets the welcome email within one minute.')
+  const [environment, setEnvironment] = useState('test-copy')
+  const [error, setError] = useState('')
+  const [checked, setChecked] = useState(false)
+  const linkRef = useRef<HTMLInputElement>(null)
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    try {
+      const parsed = new URL(link)
+      if (!['https:', 'http:'].includes(parsed.protocol) || !parsed.hostname.includes('.')) throw new Error('Invalid link')
+    } catch {
+      setError('Add a full app link, like https://example.test.')
+      setChecked(false)
+      linkRef.current?.focus()
+      return
+    }
+    setError('')
+    setChecked(true)
+  }
+
+  return (
+    <form onSubmit={submit} noValidate>
+      <DSStack>
+        <DSField
+          label="Sample app link"
+          type="url"
+          ref={linkRef}
+          value={link}
+          onChange={event => { setLink(event.target.value); setChecked(false) }}
+          placeholder="https://example.test"
+          hint="This form checks the link format only. It does not visit the app."
+          error={error}
+          required
+        />
+        <DSTextarea label="Sample result" value={result} onChange={event => { setResult(event.target.value); setChecked(false) }} />
+        <DSSelect label="Sample environment" value={environment} onChange={event => { setEnvironment(event.target.value); setChecked(false) }}>
+          <option value="test-copy">Test copy</option>
+          <option value="check-report">Check report</option>
+        </DSSelect>
+        <div><DSButton type="submit">Check sample form</DSButton></div>
+        {checked && <DSNotice tone="success" role="status">The sample link format is valid. Your {environment === 'test-copy' ? 'test-copy' : 'check-report'} example stays on this page; no data was sent.</DSNotice>}
+        <DSDisclosure summary="How this example works">
+          <DSText>The input, text area, and select are controlled by this page. Submit an empty or incomplete link to see its associated error and focus return. Changing a value clears the previous success message.</DSText>
+        </DSDisclosure>
+      </DSStack>
+    </form>
+  )
+}
+
+function ChoiceExample() {
+  const [pinned, setPinned] = useState(true)
+  const [updated, setUpdated] = useState(false)
+  return (
+    <DSStack>
+      <div className="app-choice-group">
+        <ChoiceRow title="Pin sample tool versions" body="A controlled checkbox. Click the row or press Space to change it." selected={pinned} onChange={setPinned} badge={pinned ? 'Selected' : undefined} />
+        <ChoiceRow title="Update sample dependencies" body="A second independent selection, using the same public export." selected={updated} onChange={setUpdated} badge={updated ? 'Selected' : undefined} />
+        <ChoiceRow title="Unavailable sample option" body="Disabled for this demonstration. No work is ordered by these choices." disabled />
+      </div>
+      <DSText>{Number(pinned) + Number(updated)} of 2 available sample options selected.</DSText>
+    </DSStack>
+  )
+}
+
+function ProgressExample() {
+  const [completed, setCompleted] = useState(2)
+  const labels = ['Open the sample page', 'Read the sample settings', 'Check the sample result', 'Prepare the sample report']
+  return (
+    <DSStack>
+      <AppProgress
+        title="Sample check progress"
+        completed={completed}
+        total={labels.length}
+        rows={labels.map((label, index) => ({
+          label,
+          status: index < completed ? 'Done' : index === completed ? 'Next' : 'Waiting',
+          tone: index < completed ? 'accent' : 'neutral',
+        }))}
+      />
+      <DSCluster>
+        <DSButton onClick={() => setCompleted(value => Math.min(value + 1, labels.length))} disabled={completed === labels.length}>Complete next sample step</DSButton>
+        <DSButton variant="secondary" onClick={() => setCompleted(0)} disabled={completed === 0}>Reset sample progress</DSButton>
+      </DSCluster>
+      <DSText>The count controls the progress value. No external check runs in this example.</DSText>
+    </DSStack>
+  )
+}
+
+function JourneyExample() {
+  const [current, setCurrent] = useState(0)
+  const steps = ['Your app', 'Findings', 'The plan', 'The work', 'Payment & change']
+  return (
+    <DSStack>
+      <AppJourneySteps steps={steps} current={current} />
+      <DSCluster>
+        <DSButton onClick={() => setCurrent(value => Math.min(value + 1, steps.length - 1))} disabled={current === steps.length - 1}>Next sample destination</DSButton>
+        <DSButton variant="secondary" onClick={() => setCurrent(0)} disabled={current === 0}>Reset sample journey</DSButton>
+      </DSCluster>
+      <DSText>This is a progress indicator, not navigation. Narrow screens show the current destination and its position.</DSText>
+    </DSStack>
+  )
+}
+
+function DialogExample() {
+  const [open, setOpen] = useState(false)
+  const [note, setNote] = useState('Review the welcome-email check.')
+  const [confirmedNote, setConfirmedNote] = useState('')
+  return (
+    <DSStack>
+      <div><DSButton onClick={() => setOpen(true)}>Open sample dialog</DSButton></div>
+      <DSText>Try Tab, Shift+Tab, and Escape. Closing returns focus to the opening button. The note is demonstration data kept only on this page.</DSText>
+      {confirmedNote && <DSNotice role="status">Sample note kept in this page: {confirmedNote}</DSNotice>}
+      <AppDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="A sample review"
+        description="Edit this local sample note. Nothing is sent to GitHub or another service."
+        cancelLabel="Cancel sample"
+        confirmLabel="Keep sample note"
+        confirmDisabled={!note.trim()}
+        onConfirm={() => { setConfirmedNote(note.trim()); setOpen(false) }}
+      >
+        <DSField label="Sample review note" value={note} onChange={event => setNote(event.target.value)} hint="Add a note to enable Keep sample note." />
+      </AppDialog>
+    </DSStack>
+  )
+}
+
 function Components() {
   return (
     <DSSection label="Components and states">
@@ -132,7 +301,7 @@ function Components() {
         <BoardHeading
           number="02"
           title="Components and states"
-          description="Reusable controls and application primitives for migration-ready App Care screens. Every exported component inherits Sunglade’s semantic tokens and visual rhythm."
+          description="The interactive control examples use local demonstration data and do not contact an app, GitHub, or a payment service. Larger legacy compositions remain layout references."
         />
         <div className="app-component-grid">
           <Example label="Application navigation" wide>
@@ -142,11 +311,7 @@ function Components() {
             <DataTable />
           </Example>
           <Example label="Button">
-            <DSCluster>
-              <DSButton href="#patterns">Start free check</DSButton>
-              <DSButton href="#patterns" variant="secondary">See an example</DSButton>
-              <DSButton href="#patterns" variant="dark">Connect GitHub</DSButton>
-            </DSCluster>
+            <ButtonExample />
           </Example>
           <Example label="Pill and badge">
             <DSCluster>
@@ -155,30 +320,11 @@ function Components() {
               <DSBadge>Draft</DSBadge>
             </DSCluster>
           </Example>
-          <Example label="Text field" wide>
-            <div className="app-field-row">
-              <DSField label="Your app’s link" placeholder="https://your-app.com" hint="We only look from the outside." />
-              <DSButton href="#patterns">Check it</DSButton>
-            </div>
+          <Example label="Controlled form, errors, and disclosure" wide>
+            <FormExample />
           </Example>
           <Example label="Choice row" wide>
-            <div className="app-choice-group">
-              <ChoiceRow
-                title="Fix first"
-                body="May run outside tools that can change without warning."
-                badge="Start here"
-                selected
-              />
-              <ChoiceRow
-                title="Out-of-date parts"
-                body="May fall behind on fixes to the parts it’s built on."
-                badge="1"
-              />
-              <ChoiceRow
-                title="Unclear ownership"
-                body="May not say who looks after each part."
-              />
-            </div>
+            <ChoiceExample />
           </Example>
           <Example label="Segmented toggle">
             <div className="app-segment" role="group" aria-label="Fix timing">
@@ -220,23 +366,13 @@ function Components() {
             </DSGrid>
           </Example>
           <Example label="Progress" wide>
-            <AppProgress
-              rows={[
-                { label: 'Opened your link', status: 'done', tone: 'accent' },
-                { label: 'Read what it says about itself', status: 'done', tone: 'accent' },
-                { label: 'Looking at the tools it uses', status: 'running', tone: 'brand' },
-                { label: 'Writing up what we found', status: 'next' },
-              ]}
-            />
+            <ProgressExample />
+          </Example>
+          <Example label="Responsive journey progress" wide>
+            <JourneyExample />
           </Example>
           <Example label="Dialog" wide>
-            <AppDialog
-              eyebrow="Before we continue"
-              title="Before we open GitHub"
-              description="GitHub will ask which app to share. We can only read it; we never change your code without asking."
-              confirmLabel="Continue to GitHub"
-              confirmHref="#patterns"
-            />
+            <DialogExample />
           </Example>
         </div>
       </DSStack>

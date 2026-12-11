@@ -1,5 +1,8 @@
+'use client'
+
 import { useRef, useState, type ReactNode } from 'react'
 import sungladeColor from '../assets/sunglade-color.svg'
+import { assetUrl } from '../asset-url'
 
 const iconPaths = {
   sun: 'M3 17h18M5 21h14M7 17a5 5 0 0 1 10 0M12 3v3M4 8l2 2m14-2-2 2M2 13l3 1m17-1-3 1',
@@ -59,7 +62,7 @@ export function Wordmark({ href = '/', productName, compact = false }: WordmarkP
       aria-label={productName ? `Sunglade ${productName} home` : 'Sunglade home'}
       className={`website-wordmark ${compact ? 'website-wordmark-compact' : ''}`}
     >
-      <img src={sungladeColor} alt="" width="1556" height="361" />
+      <img src={assetUrl(sungladeColor)} alt="" width="1556" height="361" />
       {productName && <span>{productName}</span>}
     </a>
   )

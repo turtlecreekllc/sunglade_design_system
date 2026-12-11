@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { AppChoiceRow } from './controls'
+export * from './controls'
 import {
   DSBadge,
   DSButton,
@@ -18,26 +20,6 @@ export function AppCareBrand({
   monochrome = false,
 }: AppCareBrandProps) {
   return <SungladeBrand compact={compact} monochrome={monochrome} productName="App Care" />
-}
-
-export interface AppChoiceRowProps {
-  title: string
-  body: string
-  badge?: string
-  selected?: boolean
-}
-
-export function AppChoiceRow({ title, body, badge, selected = false }: AppChoiceRowProps) {
-  return (
-    <div className={`app-choice ${selected ? 'is-selected' : ''}`} role="checkbox" aria-checked={selected}>
-      <span className="app-choice-check" aria-hidden="true">{selected ? '✓' : ''}</span>
-      <span className="app-choice-copy">
-        <strong>{title}</strong>
-        <span>{body}</span>
-      </span>
-      {badge && <DSBadge tone={selected ? 'brand' : 'neutral'}>{badge}</DSBadge>}
-    </div>
-  )
 }
 
 export type AppStatusTone = 'neutral' | 'brand' | 'accent' | 'danger'
@@ -303,7 +285,7 @@ export function AppLoadingStates({
         <span className="app-spinner" aria-hidden="true" />
         <span><strong>{title}</strong><small>{description}</small></span>
       </div>
-      <div className="app-skeleton-card" aria-label="Loading summary">
+      <div className="app-skeleton-card" aria-hidden="true">
         <span className="app-skeleton app-skeleton-kicker" />
         <span className="app-skeleton app-skeleton-title" />
         <span className="app-skeleton" />
@@ -408,61 +390,53 @@ export function AppValidationPatterns({
   )
 }
 
-export interface AppDialogProps {
-  eyebrow?: string
-  title: string
-  description: string
-  cancelLabel?: string
-  confirmLabel: string
-  confirmHref?: string
-  labelledBy?: string
+export interface AppProgressProps {
+  title?: string
+  position?: string
+  rows: AppStatusRowProps[]
+  completed?: number
+  total?: number
 }
 
-export function AppDialog({
-  eyebrow,
-  title,
-  description,
-  cancelLabel = 'Cancel',
-  confirmLabel,
-  confirmHref = '#',
-  labelledBy = 'app-dialog-title',
-}: AppDialogProps) {
-  const descriptionId = `${labelledBy}-description`
+export function AppProgress({
+  title = 'Checking your app',
+  position,
+  rows,
+  completed,
+  total,
+}: AppProgressProps) {
+  const determinate = completed !== undefined && total !== undefined && Number.isFinite(completed) && Number.isFinite(total) && total > 0
+  const value = determinate ? Math.max(0, Math.min(completed, total)) : undefined
   return (
-    <div className="app-dialog-stage">
-      <div className="app-dialog" role="dialog" aria-modal="true" aria-labelledby={labelledBy} aria-describedby={descriptionId}>
-        <DSStack>
-          {eyebrow && <DSKicker>{eyebrow}</DSKicker>}
-          <div id={labelledBy}><DSHeading level={3}>{title}</DSHeading></div>
-          <div id={descriptionId}><DSText>{description}</DSText></div>
-          <DSCluster>
-            <DSButton href="#" variant="secondary">{cancelLabel}</DSButton>
-            <DSButton href={confirmHref}>{confirmLabel}</DSButton>
-          </DSCluster>
-        </DSStack>
+    <div className="app-progress-panel">
+      <div className="app-progress-head"><strong>{title}</strong><span>{position ?? (determinate ? `${value} of ${total}` : '')}</span></div>
+      {determinate && <progress className="app-progress-native" value={value} max={total} aria-label={title} />}
+      <div className="app-status-list">
+        {rows.map((row) => <AppStatusRow {...row} key={row.label} />)}
       </div>
     </div>
   )
 }
 
-export interface AppProgressProps {
-  title?: string
-  position?: string
-  rows: AppStatusRowProps[]
+export interface AppJourneyStepsProps {
+  steps: string[]
+  /** Zero-based index of the current destination. This indicator is not navigation. */
+  current: number
 }
 
-export function AppProgress({
-  title = 'Checking your app',
-  position = '2 of 4',
-  rows,
-}: AppProgressProps) {
+export function AppJourneySteps({ steps, current }: AppJourneyStepsProps) {
+  if (steps.length === 0 || !Number.isFinite(current)) return null
+  const currentIndex = Math.max(0, Math.min(Math.floor(current), steps.length - 1))
   return (
-    <div className="app-progress-panel">
-      <div className="app-progress-head"><strong>{title}</strong><span>{position}</span></div>
-      <div className="app-progress-track"><span /></div>
-      <div className="app-status-list">
-        {rows.map((row) => <AppStatusRow {...row} key={row.label} />)}
-      </div>
+    <div className="app-journey-steps">
+      <ol className="app-steps app-journey-step-list" aria-label="Your progress">
+        {steps.map((step, index) => (
+          <li key={`${index}-${step}`} className={index < currentIndex ? 'is-done' : index === currentIndex ? 'is-current' : undefined} aria-current={index === currentIndex ? 'step' : undefined}>
+            {step}
+          </li>
+        ))}
+      </ol>
+      <p className="app-journey-current">Step {currentIndex + 1} of {steps.length} <span aria-hidden="true">·</span> <strong>{steps[currentIndex]}</strong></p>
     </div>
   )
 }
@@ -505,7 +479,7 @@ export interface AppDecisionPatternProps {
 
 export function AppDecisionPattern({
   heading = <>Pick what to <em>fix.</em></>,
-  description = 'Choose the improvements you want us to prove on a safe copy first.',
+  description = 'A layout example of a proposed fix. The values and controls below are demonstration content.',
 }: AppDecisionPatternProps) {
   return (
     <div className="app-decision">
@@ -515,14 +489,14 @@ export function AppDecisionPattern({
           <DSHeading level={3} visualLevel={2}>{heading}</DSHeading>
           <DSText lead>{description}</DSText>
           <div className="app-choice-group">
-            <AppChoiceRow title="Fix first" body="Outside tools can change without warning." badge="$99" selected />
-            <AppChoiceRow title="Out-of-date parts" body="Dependencies can fall behind known fixes." badge="$49" selected />
+            <AppChoiceRow title="Fix first" body="Outside tools can change without warning." badge="$99" selected disabled />
+            <AppChoiceRow title="Out-of-date parts" body="Dependencies can fall behind known fixes." badge="$49" selected disabled />
           </div>
           <div className="app-total">
             <span><strong>Fixes you picked: 2</strong><small>Pay after you check</small></span>
             <strong>$148</strong>
           </div>
-          <DSButton href="#patterns">Fix these 2</DSButton>
+          <DSButton disabled>Example only</DSButton>
         </DSStack>
       </div>
       <div className="app-decision-detail">

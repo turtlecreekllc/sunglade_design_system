@@ -14,6 +14,11 @@ npm install @sunglade/design-system@github:turtlecreekllc/sunglade_design_system
 The package ships TypeScript source. Next.js consumers add
 `transpilePackages: ['@sunglade/design-system']` to `next.config`.
 
+Interactive exports own their client boundaries. Keep state and event handlers in
+a consumer Client Component; typography and layout can still be imported from a
+Server Component. See [the control migration guide](docs/interactive-controls.md)
+for the unreleased APIs on this branch and the required dialog/selection changes.
+
 To release: bump `version` in `package.json`, merge to `main`, then tag
 `vX.Y.Z` on that commit and push the tag.
 
@@ -52,3 +57,16 @@ implementations or token values into an application.
 
 Website and App Care styles are isolated. Marketing consumers must not import
 `app-care/styles.css`; App Care consumers need not import website styles.
+
+## Validate changes
+
+The demo builds with its existing locked dependencies:
+
+```sh
+npm ci --prefix demo
+npm run build --prefix demo
+```
+
+The focused control and Next.js smoke checks are documented in
+[tests/README.md](tests/README.md). Test tooling is supplied separately; the package
+does not gain runtime dependencies from the test harness.
